@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - 高一凯</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --accent: #f59e0b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+            color: white;
+            padding: 60px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.4);
+            margin-bottom: 16px;
+            object-fit: cover;
+            background: rgba(255,255,255,0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        .hero h1 { font-size: 2rem; margin-bottom: 8px; font-weight: 700; }
+        .hero .subtitle { opacity: 0.9; font-size: 1.05rem; margin-bottom: 16px; }
+        .tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .tag {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Sections */
+        .content { margin-top: -10px; padding-bottom: 60px; }
+        .section {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+        .section h2 .icon { font-size: 1.4rem; }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 10px;
+        }
+        .info-item .label { color: var(--text-secondary); font-size: 0.85rem; min-width: 70px; }
+        .info-item .value { font-weight: 500; }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .skill-item { display: flex; align-items: center; gap: 12px; }
+        .skill-name { min-width: 100px; font-size: 0.95rem; }
+        .skill-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transition: width 1s ease;
+        }
+        .skill-level { font-size: 0.8rem; color: var(--text-secondary); min-width: 36px; }
+
+        /* Timeline */
+        .timeline { position: relative; padding-left: 24px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding-left: 16px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+        .timeline-item .time {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .timeline-item .title { font-weight: 600; margin-bottom: 4px; }
+        .timeline-item .desc { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Awards */
+        .awards-list { display: flex; flex-direction: column; gap: 12px; }
+        .award-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 10px;
+        }
+        .award-icon { font-size: 1.3rem; }
+        .award-text { flex: 1; }
+        .award-text .name { font-weight: 500; }
+        .award-text .detail { font-size: 0.85rem; color: var(--text-secondary); }
+
+        /* Courses */
+        .course-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+        .course-tag {
+            padding: 6px 16px;
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            color: var(--primary);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Hobbies */
+        .hobby-tags { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hobby-tag {
+            padding: 8px 20px;
+            background: var(--bg);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .hobby-tag:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--bg);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+        .contact-item:hover { background: #eef2ff; color: var(--primary); }
+        .contact-icon { font-size: 1.2rem; }
+
+        /* Quote */
+        .quote {
+            text-align: center;
+            padding: 24px;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            border-left: 3px solid var(--primary);
+            background: linear-gradient(90deg, #eef2ff, transparent);
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero { padding: 40px 0 60px; }
+            .hero h1 { font-size: 1.6rem; }
+            .section { padding: 24px 20px; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container">
+        <div class="avatar">👤</div>
+        <h1>高一凯</h1>
+        <p class="subtitle">电子科技大学成都学院 · 计算机科学与技术学院 · 软件工程专业</p>
+        <div class="tags">
+            <span class="tag">2024级本科生</span>
+            <span class="tag">后端开发学习者</span>
+            <span class="tag">数据分析爱好者</span>
+        </div>
+    </div>
+</section>
+
+<div class="content container">
+
+    <!-- 校园背景 -->
+    <div class="section">
+        <h2><span class="icon">🎓</span> 校园背景</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">学校</span>
+                <span class="value">电子科技大学成都学院</span>
+            </div>
+            <div class="info-item">
+                <span class="label">学院</span>
+                <span class="value">计算机科学与技术学院</span>
+            </div>
+            <div class="info-item">
+                <span class="label">专业</span>
+                <span class="value">软件工程</span>
+            </div>
+            <div class="info-item">
+                <span class="label">学历</span>
+                <span class="value">本科</span>
+            </div>
+            <div class="info-item">
+                <span class="label">入学年份</span>
+                <span class="value">2024级</span>
+            </div>
+            <div class="info-item">
+                <span class="label">预计毕业</span>
+                <span class="value">2026年</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 专业技能 -->
+    <div class="section">
+        <h2><span class="icon">💻</span> 专业技能</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <span class="skill-name">Python</span>
+                <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+                <span class="skill-level">熟练</span>
+            </div>
+            <div class="skill-item">
+                <span class="skill-name">Java</span>
+                <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+                <span class="skill-level">掌握</span>
+            </div>
+            <div class="skill-item">
+                <span class="skill-name">SQL</span>
+                <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+                <span class="skill-level">掌握</span>
+            </div>
+            <div class="skill-item">
+                <span class="skill-name">HTML/CSS</span>
+                <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+                <span class="skill-level">掌握</span>
+            </div>
+            <div class="skill-item">
+                <span class="skill-name">JavaScript</span>
+                <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+                <span class="skill-level">基础</span>
+            </div>
+            <div class="skill-item">
+                <span class="skill-name">Git</span>
+                <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+                <span class="skill-level">基础</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 核心课程 -->
+    <div class="section">
+        <h2><span class="icon">📚</span> 核心课程</h2>
+        <div class="course-tags">
+            <span class="course-tag">数据结构（92）</span>
+            <span class="course-tag">操作系统（88）</span>
+            <span class="course-tag">计算机网络（90）</span>
+            <span class="course-tag">数据库原理（91）</span>
+            <span class="course-tag">算法设计与分析（85）</span>
+        </div>
+    </div>
+
+    <!-- 校园经历 -->
+    <div class="section">
+        <h2><span class="icon">🏫</span> 校园经历</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time">2024.07 - 2024.09</div>
+                <div class="title">XX科技有限公司 · 后端开发实习生</div>
+                <div class="desc">参与公司内部管理系统的后端接口开发，使用 Spring Boot + MySQL 技术栈，负责用户模块和权限管理模块的开发</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">2023.09 - 2024.06</div>
+                <div class="title">计算机学院学生会 · 技术部部长</div>
+                <div class="desc">负责学院网站维护、活动技术支持，组织了2场编程工作坊活动，参与人数共100+</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">2023.03 - 2023.06</div>
+                <div class="title">课程设计：图书管理系统</div>
+                <div class="desc">技术栈：Java + MySQL + HTML/CSS | 负责后端接口开发与数据库设计，实现了图书借还、用户管理等功能</div>
+            </div>
+            <div class="timeline-item">
+                <div class="time">2024.09 - 至今</div>
+                <div class="title">班级学习委员</div>
+                <div class="desc">协助老师进行课程管理，组织班级学习交流活动，帮助同学解决学习问题</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 竞赛与荣誉 -->
+    <div class="section">
+        <h2><span class="icon">🏆</span> 竞赛与荣誉</h2>
+        <div class="awards-list">
+            <div class="award-item">
+                <span class="award-icon">🥈</span>
+                <div class="award-text">
+                    <div class="name">全国大学生数学建模竞赛 · 省级二等奖</div>
+                    <div class="detail">2024年</div>
+                </div>
+            </div>
+            <div class="award-item">
+                <span class="award-icon">🎖️</span>
+                <div class="award-text">
+                    <div class="name">校级一等奖学金</div>
+                    <div class="detail">2023-2024 学年</div>
+                </div>
+            </div>
+            <div class="award-item">
+                <span class="award-icon">📜</span>
+                <div class="award-text">
+                    <div class="name">CET-6（530分）</div>
+                    <div class="detail">2023年12月</div>
+                </div>
+            </div>
+            <div class="award-item">
+                <span class="award-icon">📜</span>
+                <div class="award-text">
+                    <div class="name">计算机二级（Python）</div>
+                    <div class="detail">2023年3月</div>
+                </div>
+            </div>
+            <div class="award-item">
+                <span class="award-icon">⭐</span>
+                <div class="award-text">
+                    <div class="name">三好学生</div>
+                    <div class="detail">2024-2023 学年</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 学习计划 -->
+    <div class="section">
+        <h2><span class="icon">🎯</span> 学习计划</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">正在学习</span>
+                <span class="value">Spring Boot 微服务架构</span>
+            </div>
+            <div class="info-item">
+                <span class="label">下一步</span>
+                <span class="value">Docker & 云原生技术</span>
+            </div>
+            <div class="info-item">
+                <span class="label">考证计划</span>
+                <span class="value">2026年考取软件设计师证书</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 兴趣爱好 -->
+    <div class="section">
+        <h2><span class="icon">✨</span> 兴趣爱好</h2>
+        <div class="hobby-tags">
+            <span class="hobby-tag">编程</span>
+            <span class="hobby-tag">阅读</span>
+            <span class="hobby-tag">校园跑</span>
+            <span class="hobby-tag">摄影</span>
+            <span class="hobby-tag">开源社区</span>
+        </div>
+    </div>
+
+    <!-- 个人感悟 -->
+    <div class="section">
+        <div class="quote">「在学习中试错，在实践中成长。专注专业学习，也热爱校园生活。」</div>
+    </div>
+
+    <!-- 联系方式 -->
+    <div class="section">
+        <h2><span class="icon">📬</span> 联系方式</h2>
+        <div class="contact-grid">
+            <a class="contact-item" href="mailto:zhangsan@example.edu.cn">
+                <span class="contact-icon">📧</span>
+                <span>zhangsan@example.edu.cn</span>
+            </a>
+            <a class="contact-item" href="https://github.com/zhangsan" target="_blank">
+                <span class="contact-icon">💻</span>
+                <span>GitHub: zhangsan</span>
+            </a>
+            <a class="contact-item" href="#">
+                <span class="contact-icon">💬</span>
+                <span>微信：zhangsan_dev（仅交流学习）</span>
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 高一凯 · 电子科技大学成都学院软件工程专业 · 个人主页</p>
+    </div>
+</footer>
+
+</body>
+</html>
